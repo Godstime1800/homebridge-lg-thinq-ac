@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitloft Marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident storefront for creators and buyers, clean and generous
+   IDEA a loft of shelves: every product is a boxed kit sitting on a shelf you can browse
+   PICTURE hero storefront window with a shelf of illustrated product boxes and a seller payout card
+   COLOUR pure white ground, deep indigo #3a2be0 dominant, coral #ff6a4d accent; night #0d0b1f
+   TYPE Plus Jakarta Sans 800 display + Plus Jakarta Sans text
+   LAYOUT laptop: title across top, storefront window full width beneath; phone: title, window, buttons stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0b1f);--ink:light-dark(#14122b,#eeedf8);--mute:light-dark(#5b5876,#a9a6c6);--line:light-dark(#e6e4f2,#272448);--card:light-dark(#ffffff,#15122d);--soft:light-dark(#f4f3ff,#17143a);--ind:light-dark(#3a2be0,#7d72ff);--ind2:light-dark(#2a1fb0,#a59dff);--on:#fff;--co:#ff6a4d;--deep:#1b1466}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,64px);font-weight:800}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lede{color:var(--mute);font-size:17px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;font:600 16px/1 inherit;font-family:inherit;border:1px solid transparent;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.pri{background:var(--ind);color:var(--on)}
+.btn.pri:hover{background:var(--ind2)}
+.btn.sec{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn.sec:hover{border-color:var(--ind)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-.02em}
+.logo svg{width:38px;height:38px}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);font-weight:500}
+.links a:hover{color:var(--ink)}
+.cartb{position:relative;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px inherit;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:8px}
+.cartb b{background:var(--co);color:#fff;border-radius:99px;font-size:12px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
+/* hero */
+.hero{text-align:left}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.win{margin-top:40px;border:1px solid var(--line);border-radius:24px;background:var(--card);box-shadow:0 30px 60px -30px color-mix(in srgb,var(--ind) 35%,transparent);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line);color:var(--mute);font-size:14px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.store{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:18px;padding:18px}
+.shelf{background:var(--soft);border-radius:18px;padding:18px 18px 0;display:flex;flex-direction:column}
+.shelf h3{font-size:15px;color:var(--mute);font-weight:600;margin-bottom:12px}
+.boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;flex:1}
+.bx{border-radius:12px 12px 4px 4px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.bx svg{display:block;width:100%;height:auto}
+.bx p{font-size:13px;font-weight:600;padding:8px 10px 10px;line-height:1.3}
+.plank{height:14px;margin:0 -18px;background:linear-gradient(var(--ind),var(--ind2));border-radius:0 0 18px 18px;margin-top:-2px}
+.pay{background:var(--deep);color:#fff;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.pay small{color:#c9c4ff;font-size:13px}
+.pay strong{font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.pay .row{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-top:1px solid #ffffff22;padding-top:10px}
+.pay .row b{white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+/* trust strip */
+.cats{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px inherit;font-family:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ind);color:#fff;border-color:var(--ind)}
+/* market */
+.mhead{display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;align-items:center}
+.tools input,.tools select{font:16px inherit;font-family:inherit;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.tools input{flex:1 1 240px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:22px}
+.card{border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card svg{display:block;width:100%;height:auto}
+.cb{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;color:var(--ind);background:var(--soft);padding:3px 10px;border-radius:99px}
+.meta{font-size:14px;color:var(--mute)}
+.cf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:10px}
+.price{font-size:20px;font-weight:800;white-space:nowrap}
+.cf .btn{min-height:44px;padding:0 16px;font-size:15px}
+.empty{padding:40px;text-align:center;border:1px dashed var(--line);border-radius:20px;color:var(--mute);margin-top:22px}
+/* how */
+.alt{background:var(--soft)}
+.tabs{display:flex;gap:8px;margin:26px 0;flex-wrap:wrap}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.step svg{width:52px;height:52px}
+.step p{color:var(--mute)}
+/* sell */
+.sell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.calc{background:var(--deep);color:#fff;border-radius:24px;padding:clamp(20px,3vw,32px)}
+.calc label{display:block;font-weight:600;margin-bottom:8px}
+.calc input[type=range]{width:100%;accent-color:var(--co);height:44px}
+.calc .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.out{margin-top:20px;border-top:1px solid #ffffff22;padding-top:18px}
+.out strong{display:block;font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.out small{color:#c9c4ff}
+.sum{font-size:14px;color:#c9c4ff;margin-top:6px}
+.list{display:grid;gap:14px;margin-top:22px;padding:0;list-style:none}
+.list li{display:flex;gap:12px;align-items:flex-start}
+.list li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;background:var(--ind) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.2 3.2L16 8' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::after{content:"+";color:var(--ind);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin-top:10px}
+/* cta + footer */
+.cta{background:var(--ind);color:#fff;border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center}
+.cta p{color:#dcd8ff;margin-top:10px}
+.cta form{display:flex;gap:10px;flex-wrap:wrap}
+.cta input{flex:1 1 200px;min-height:48px;border-radius:14px;border:0;padding:0 16px;font:16px inherit;font-family:inherit}
+.cta .btn{background:var(--co);color:#fff}
+.cta .msg{flex-basis:100%;font-size:14px;color:#fff;min-height:1.4em}
+footer{border-top:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:28px}
+.fgrid h4{margin:0 0 10px;font-size:15px}
+.fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fgrid a{text-decoration:none;color:var(--mute)}
+.fgrid a:hover{color:var(--ink)}
+.legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* dialogs */
+.scrim{position:fixed;inset:0;background:#0008;z-index:40;display:none}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:41;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.x{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.items{flex:1;overflow:auto;padding:12px 20px}
+.it{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.it svg{width:56px;height:42px;border-radius:8px}
+.it small{color:var(--mute);display:block}
+.rm{background:none;border:0;color:var(--mute);cursor:pointer;min-height:44px;font:14px inherit;font-family:inherit;text-decoration:underline}
+.df{padding:18px 20px;border-top:1px solid var(--line);display:grid;gap:12px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:var(--bg);border-radius:24px;z-index:41;display:none;border:1px solid var(--line)}
+.modal.on{display:block}
+.mb{padding:22px;display:grid;gap:12px}
+.mb ul{margin:0;padding-left:20px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:900px){.links{display:none}.store{grid-template-columns:1fr}.boxes{grid-template-columns:repeat(4,minmax(0,1fr))}.steps{grid-template-columns:1fr}.sell,.faq,.cta{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.hero .top{grid-template-columns:1fr}}
+@media(max-width:600px){.boxes{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .acts .btn{flex:1 1 100%}.fgrid{grid-template-columns:1fr 1fr}.calc .two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 40 40">
+    <rect width="40" height="40" rx="11" fill="#3a2be0"/>
+    <path d="M8 18 20 9l12 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="11" y="21" width="8" height="8" rx="2" fill="#fff"/>
+    <rect x="21" y="21" width="8" height="8" rx="2" fill="#ff6a4d"/>
+    <rect x="16" y="14" width="8" height="6" rx="2" fill="#c9c4ff"/>
+  </symbol>
+</svg>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Kitloft</a>
+    <div class="links"><a href="#market">Browse</a><a href="#how">How it works</a><a href="#sell">Sell</a><a href="#faq">FAQ</a></div>
+    <button class="cartb" id="openCart" aria-label="Open cart">Cart <b id="count">0</b></button>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Buy and sell digital products that actually ship results.</h1>
+      </div>
+      <div>
+        <p class="lede">Kitloft is a marketplace for templates, courses, ad creative, Notion systems and presets, made by working marketers and creators. Download instantly, or open your own shelf and get paid every week.</p>
+        <div class="acts">
+          <a class="btn pri" href="#market">Browse products →</a>
+          <a class="btn sec" href="#sell">Start selling</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="win" aria-label="Kitloft storefront preview">
+      <div class="bar"><i></i><i></i><i></i><span>kitloft.com / shelf / new this week</span></div>
+      <div class="store">
+        <div class="shelf">
+          <h3>New on the shelf this week</h3>
+          <div class="boxes" id="heroBoxes"></div>
+          <div class="plank"></div>
+        </div>
+        <div class="pay">
+          <small>Seller payout, week of 30 Nov</small>
+          <strong>$3,184.20</strong>
+          <div class="row"><span>Orders</span><b>41</b></div>
+          <div class="row"><span>Top seller</span><b>Launch Week Email Kit</b></div>
+          <div class="row"><span>Next payout</span><b>Fri, 11 Dec</b></div>
+          <a class="btn" style="background:var(--co);color:#fff" href="#sell">See what you'd earn</a>
+        </div>
+      </div>
+    </div>
+    <p class="note">Storefront, listings and payout figures on this page are sample content.</p>
+  </div>
+</header>
+
+<section class="band" id="market">
+  <div class="wrap">
+    <div class="mhead">
+      <div>
+        <h2>Browse the marketplace</h2>
+        <p class="lede" style="margin-top:12px">Every product is reviewed before it goes live, delivered as an instant download, and covered by a 14-day refund if it isn't as described.</p>
+      </div>
+    </div>
+    <div class="cats" id="cats" role="group" aria-label="Filter by category"></div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search templates, courses, packs…" aria-label="Search products">
+      <select id="sort" aria-label="Sort products">
+        <option value="pop">Most popular</option>
+        <option value="lo">Price: low to high</option>
+        <option value="hi">Price: high to low</option>
+        <option value="new">Newest</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>No products match that search. Try another word or clear the filter.</div>
+  </div>
+</section>
+
+<section class="band alt" id="how">
+  <div class="wrap">
+    <h2>How Kitloft works</h2>
+    <div class="tabs" role="tablist">
+      <button class="chip" role="tab" id="tBuy" aria-pressed="true" aria-selected="true">For buyers</button>
+      <button class="chip" role="tab" id="tSell" aria-pressed="false" aria-selected="false">For sellers</button>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band" id="sell">
+  <div class="wrap sell">
+    <div>
+      <h2>Turn what you've already built into a product</h2>
+      <p class="lede" style="margin-top:14px">If you've made a funnel, a course or a workspace that works for you, it can work for thousands of other people. Kitloft handles hosting, checkout, tax and delivery.</p>
+      <ul class="list">
+        <li>Flat 10% fee per sale, with no monthly plan and no listing fees</li>
+        <li>Weekly payouts to your bank or PayPal</li>
+        <li>Your own shelf page, discount codes and affiliate links</li>
+        <li>Sales tax and VAT collected and remitted for you</li>
+      </ul>
+    </div>
+    <div class="calc">
+      <h3 style="font-size:22px;margin-bottom:18px">Earnings estimate</h3>
+      <div class="two">
+        <div><label for="pr">Price <span id="prv">$49</span></label><input id="pr" type="range" min="5" max="500" step="1" value="49"></div>
+        <div><label for="sa">Sales a month <span id="sav">60</span></label><input id="sa" type="range" min="1" max="1000" step="1" value="60"></div>
+      </div>
+      <div class="out">
+        <small>You keep each month</small>
+        <strong id="keep">$2,646</strong>
+        <p class="sum" id="sum"></p>
+      </div>
+      <a class="btn" style="background:var(--co);color:#fff;margin-top:18px" href="#join">Open your shelf</a>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="faq">
+  <div class="wrap faq">
+    <div>
+      <h2>Questions, answered</h2>
+      <p class="lede" style="margin-top:14px">Can't find what you need? Email help@kitloft.com.</p>
+    </div>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<section class="band" id="join">
+  <div class="wrap cta">
+    <div>
+      <h2>Get the best new products every Friday</h2>
+      <p>One short email with the week's new kits and creator drops. Unsubscribe anytime.</p>
+    </div>
+    <form id="nl">
+      <input id="email" type="email" required placeholder="you@example.com" aria-label="Email address">
+      <button class="btn" type="submit">Subscribe</button>
+      <p class="msg" id="nlmsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Kitloft</a>
+        <p class="meta" style="margin-top:12px;max-width:34ch">The marketplace for digital products made by people who use them.</p>
+        <p class="meta" style="margin-top:10px">help@kitloft.com</p>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="#market">All products</a></li><li><a href="#market">Templates</a></li><li><a href="#market">Courses</a></li><li><a href="#market">Creative packs</a></li></ul></div>
+      <div><h4>Sell</h4><ul><li><a href="#sell">Open a shelf</a></li><li><a href="#sell">Fees</a></li><li><a href="#how">Seller guide</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#faq">Help center</a></li><li><a href="#faq">Refund policy</a></li><li><a href="#faq">Terms</a></li><li><a href="#faq">Privacy</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Kitloft</span><span>Prices in USD</span></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart" aria-hidden="true">
+  <div class="dh"><h3>Your cart</h3><button class="x" id="closeCart" aria-label="Close cart">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="df">
+    <div class="tot"><span>Total</span><span id="total">$0</span></div>
+    <button class="btn pri" id="checkout">Checkout</button>
+    <p class="meta" id="comsg" role="status">Checkout isn't connected in this preview.</p>
+  </div>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const P=[
+{id:1,t:"DTC Shopify Funnel Kit",c:"Templates",by:"Northlane Studio",p:69,pop:9,d:3,inc:["8 landing page templates","Checkout upsell flow","Klaviyo welcome series"],f:"Shopify theme + Figma",h:[250,80]},
+{id:2,t:"Meta Ads Playbook 2026",c:"Courses",by:"Priya Raman",p:149,pop:10,d:9,inc:["6 hours of video in 24 lessons","Campaign structure worksheets","Creative testing tracker"],f:"Video course",h:[20,60]},
+{id:3,t:"UGC Video Ad Templates",c:"Creative packs",by:"Clipform",p:89,pop:8,d:2,inc:["40 vertical video templates","Hook script library","Caption presets"],f:"CapCut + Premiere",h:[10,40]},
+{id:4,t:"Growth OS Notion Workspace",c:"Notion",by:"Ledger & Co",p:39,pop:7,d:6,inc:["Campaign calendar","Content pipeline board","KPI dashboard"],f:"Notion template",h:[170,140]},
+{id:5,t:"Programmatic SEO Playbook",c:"Guides",by:"Atlas Search",p:59,pop:6,d:1,inc:["120-page guide","Page template spreadsheet","Keyword clustering sheet"],f:"PDF + Google Sheets",h:[200,120]},
+{id:6,t:"Cinematic Brand LUT Pack",c:"Presets",by:"Mara Okafor",p:29,pop:9,d:4,inc:["36 LUTs in 4 looks","Before and after guide","Lightroom versions"],f:".cube + .xmp",h:[30,330]},
+{id:7,t:"Launch Week Email Kit",c:"Templates",by:"Sendwell",p:49,pop:10,d:0,inc:["14 launch emails","Subject line bank","Countdown timer setup"],f:"Google Docs + HTML",h:[290,250]},
+{id:8,t:"Short-Form Editing Course",c:"Courses",by:"Theo Lindqvist",p:119,pop:5,d:8,inc:["4 hours of lessons","Project files for every edit","Sound effect pack"],f:"Video course",h:[220,190]},
+{id:9,t:"Brand Pitch Deck System",c:"Templates",by:"Halftone",p:45,pop:6,d:5,inc:["60 slide layouts","Light and dark themes","Icon set"],f:"Keynote, PowerPoint, Google Slides",h:[260,10]},
+{id:10,t:"Creator Finance Tracker",c:"Notion",by:"Ledger & Co",p:24,pop:5,d:7,inc:["Income and expense log","Sponsorship pipeline","Quarterly tax estimate"],f:"Notion template",h:[150,200]},
+{id:11,t:"Product Photo Presets",c:"Presets",by:"Studio Kiln",p:19,pop:7,d:10,inc:["22 mobile and desktop presets","White background guide","Batch-edit workflow"],f:".dng + .xmp",h:[40,20]},
+{id:12,t:"Cold Outreach Field Guide",c:"Guides",by:"Rowan Price",p:35,pop:4,d:11,inc:["90-page guide","50 tested email scripts","Follow-up schedule"],f:"PDF",h:[190,280]}];
+const CATS=["All",...new Set(P.map(x=>x.c))];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const usd=n=>"$"+n.toLocaleString("en-US",{maximumFractionDigits:0});
+const art=(x,w=320,h=200)=>{
+  const [a,b]=x.h,id="g"+x.id+"_"+w;let s=x.id*7919,r=()=>(s=s*16807%2147483647)/2147483647;
+  let deco="";
+  for(let i=0;i<6;i++){const cx=r()*w,cy=r()*h,rr=12+r()*44;deco+=`<circle cx="${cx.toFixed(0)}" cy="${cy.toFixed(0)}" r="${rr.toFixed(0)}" fill="#fff" opacity="${(.08+r()*.14).toFixed(2)}"/>`}
+  const bw=w*.42,bh=h*.5,bx=w/2-bw/2,by=h*.3;
+  return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${a} 80% 58%)"/><stop offset="1" stop-color="hsl(${b} 75% 45%)"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#${id})"/>${deco}<ellipse cx="${w/2}" cy="${by+bh+8}" rx="${bw*.62}" ry="8" fill="#000" opacity=".18"/><path d="M${bx} ${by+14} L${bx+bw/2} ${by} L${bx+bw} ${by+14} L${bx+bw/2} ${by+28}Z" fill="#fff" opacity=".95"/><path d="M${bx} ${by+14} L${bx+bw/2} ${by+28} L${bx+bw/2} ${by+bh} L${bx} ${by+bh-14}Z" fill="#fff" opacity=".78"/><path d="M${bx+bw} ${by+14} L${bx+bw/2} ${by+28} L${bx+bw/2} ${by+bh} L${bx+bw} ${by+bh-14}Z" fill="#fff" opacity=".6"/><rect x="${bx+bw*.62}" y="${by+bh*.45}" width="${bw*.24}" height="${bh*.14}" rx="3" fill="hsl(${a} 70% 45%)" opacity=".7" transform="skewY(-26)" transform-origin="${bx+bw*.74} ${by+bh*.52}"/></svg>`};
+
+const hb=document.getElementById("heroBoxes");
+hb.innerHTML=[7,2,6,4].map(i=>P.find(x=>x.id===i)).map(x=>`<div class="bx">${art(x,200,150)}<p>${esc(x.t)}</p></div>`).join("");
+
+let cat="All",cart=[];
+try{cart=JSON.parse(localStorage.getItem("kitloft-cart")||"[]").filter(i=>P.some(x=>x.id===i))}catch(e){cart=[]}
+const save=()=>{try{localStorage.setItem("kitloft-cart",JSON.stringify(cart))}catch(e){}};
+const catsEl=document.getElementById("cats");
+const drawCats=()=>{catsEl.innerHTML=CATS.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("")};
+const grid=document.getElementById("grid"),q=document.getElementById("q"),sort=document.getElementById("sort"),empty=document.getElementById("empty");
+const drawGrid=()=>{
+  const s=q.value.trim().toLowerCase(),k=sort.value;
+  let L=P.filter(x=>(cat==="All"||x.c===cat)&&(!s||(x.t+" "+x.c+" "+x.by).toLowerCase().includes(s)));
+  L.sort((a,b)=>k==="lo"?a.p-b.p:k==="hi"?b.p-a.p:k==="new"?a.d-b.d:b.pop-a.pop);
+  grid.innerHTML=L.map(x=>`<article class="card">${art(x)}<div class="cb"><span class="tag">${esc(x.c)}</span><h3>${esc(x.t)}</h3><p class="meta">by ${esc(x.by)} · ${esc(x.f)}</p><div class="cf"><span class="price">${usd(x.p)}</span><span style="display:flex;gap:8px"><button class="btn sec" data-v="${x.id}">Details</button><button class="btn pri" data-a="${x.id}">${cart.includes(x.id)?"In cart":"Add"}</button></span></div></div></article>`).join("");
+  empty.hidden=L.length>0};
+catsEl.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;cat=b.dataset.c;drawCats();drawGrid()});
+q.addEventListener("input",drawGrid);sort.addEventListener("change",drawGrid);
+
+const toastEl=document.getElementById("toast");let tt;
+const toast=m=>{toastEl.textContent=m;toastEl.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove("on"),1800)};
+const scrim=document.getElementById("scrim"),drawer=document.getElementById("drawer"),modal=document.getElementById("modal");
+const drawCart=()=>{
+  document.getElementById("count").textContent=cart.length;
+  const L=cart.map(i=>P.find(x=>x.id===i));
+  document.getElementById("items").innerHTML=L.length?L.map(x=>`<div class="it">${art(x,112,84)}<div><b>${esc(x.t)}</b><small>${esc(x.f)}</small></div><div style="text-align:right"><b>${usd(x.p)}</b><br><button class="rm" data-r="${x.id}">Remove</button></div></div>`).join(""):`<p class="meta" style="padding:24px 0">Your cart is empty. Add a product to get started.</p>`;
+  document.getElementById("total").textContent=usd(L.reduce((s,x)=>s+x.p,0));
+  document.getElementById("checkout").disabled=!L.length};
+const add=id=>{if(!cart.includes(id)){cart.push(id);save();drawCart();drawGrid();toast("Added to cart")}else openCart()};
+const closeAll=()=>{scrim.classList.remove("on");drawer.classList.remove("on");drawer.setAttribute("aria-hidden","true");modal.classList.remove("on")};
+const openCart=()=>{closeAll();scrim.classList.add("on");drawer.classList.add("on");drawer.setAttribute("aria-hidden","false");document.getElementById("closeCart").focus()};
+const view=id=>{const x=P.find(y=>y.id===id);modal.innerHTML=`${art(x,640,300)}<div class="mb"><span class="tag">${esc(x.c)}</span><h2 id="mt" style="font-size:30px">${esc(x.t)}</h2><p class="meta">by ${esc(x.by)} · ${esc(x.f)} · instant download</p><h3>What's included</h3><ul>${x.inc.map(i=>`<li>${esc(i)}</li>`).join("")}</ul><div class="cf"><span class="price">${usd(x.p)}</span><span style="display:flex;gap:8px"><button class="btn sec" data-x>Close</button><button class="btn pri" data-a="${x.id}">${cart.includes(x.id)?"View cart":"Add to cart"}</button></span></div></div>`;scrim.classList.add("on");modal.classList.add("on");modal.querySelector("[data-x]").focus()};
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-a]"),v=e.target.closest("[data-v]"),r=e.target.closest("[data-r]");
+  if(a){const id=+a.dataset.a;if(modal.classList.contains("on"))closeAll();add(id)}
+  else if(v)view(+v.dataset.v);
+  else if(r){cart=cart.filter(i=>i!==+r.dataset.r);save();drawCart();drawGrid()}
+  else if(e.target.closest("[data-x]")||e.target===scrim)closeAll()});
+document.getElementById("openCart").addEventListener("click",openCart);
+document.getElementById("closeCart").addEventListener("click",closeAll);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+document.getElementById("checkout").addEventListener("click",()=>{document.getElementById("comsg").textContent="This is a preview: payments aren't connected yet, so no order was placed."});
+
+const STEPS={buy:[["Find what fits","Search by category, tool or goal. Every listing shows exactly what's inside and which apps it works with.","M14 30a14 14 0 1 1 20 0l10 10"],["Check out once","Pay by card, Apple Pay or PayPal. Your receipt and files arrive in the same minute.","M8 16h36l-4 20H12Z M18 16l4-8h8l4 8"],["Use it today","Download any time from your library, including free updates the seller ships later.","M26 8v24m-10-10 10 10 10-10 M10 42h32"]],
+sell:[["Open your shelf","Sign up, connect payouts and pick a shelf name. It takes about five minutes.","M8 22 26 8l18 14 M12 24h28v18H12Z"],["List a product","Upload your files, write what's inside and set a price. We review new listings within two working days.","M10 10h32v32H10Z M18 26h16 M26 18v16"],["Get paid weekly","Payouts go out every Friday for the previous week's sales, minus the 10% fee.","M8 34l10-10 8 8 18-18 M34 14h10v10"]]};
+const stepsEl=document.getElementById("steps"),tB=document.getElementById("tBuy"),tS=document.getElementById("tSell");
+const drawSteps=k=>{stepsEl.innerHTML=STEPS[k].map(([h,p,d])=>`<div class="step"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="var(--soft)"/><path d="${d}" fill="none" stroke="var(--ind)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>${h}</h3><p>${p}</p></div>`).join("");
+  tB.setAttribute("aria-pressed",k==="buy");tB.setAttribute("aria-selected",k==="buy");tS.setAttribute("aria-pressed",k==="sell");tS.setAttribute("aria-selected",k==="sell")};
+tB.addEventListener("click",()=>drawSteps("buy"));tS.addEventListener("click",()=>drawSteps("sell"));
+
+const pr=document.getElementById("pr"),sa=document.getElementById("sa");
+const calc=()=>{const p=+pr.value,n=+sa.value,g=p*n,fee=g*.1;
+  document.getElementById("prv").textContent=usd(p);document.getElementById("sav").textContent=n;
+  document.getElementById("keep").textContent=usd(g-fee);
+  document.getElementById("sum").textContent=`${usd(p)} × ${n} sales = ${usd(g)}, minus ${usd(fee)} fee (10%)`};
+pr.addEventListener("input",calc);sa.addEventListener("input",calc);
+
+const FAQ=[["How do I get my files after buying?","Files are delivered instantly to your Kitloft library and by email. You can download them again whenever you like."],["What if a product isn't as described?","Request a refund within 14 days from your library and our team reviews it, usually within one working day."],["What does it cost to sell?","Nothing up front. Kitloft keeps 10% of each sale, which covers payment processing, hosting and tax handling."],["When do sellers get paid?","Every Friday, for sales from the previous Monday to Sunday. Payouts go to your bank account or PayPal."],["Can I sell something I made with a client?","Only if you own the rights to it. Every listing is reviewed, and products that include someone else's work are removed."],["Do you handle sales tax and VAT?","Yes. Kitloft is the merchant of record, so we calculate, collect and remit tax on every order."]];
+document.getElementById("faqs").innerHTML=FAQ.map(([q,a],i)=>`<details${i?"":" open"}><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+document.getElementById("nl").addEventListener("submit",e=>{e.preventDefault();document.getElementById("nlmsg").textContent="Thanks! Sign-up isn't connected in this preview, so nothing was sent."});
+
+drawCats();drawGrid();drawCart();drawSteps("buy");calc();
+}
+</script>
+</body>
+</html>
